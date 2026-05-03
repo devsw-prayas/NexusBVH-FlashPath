@@ -2,9 +2,9 @@
 
 #include <cuda_runtime.h>
 #include <iostream>
-#include "NXB/AABB.h"
-#include "NXB/Triangle.h"
-#include "NXB/BVHBuildMetrics.h"
+#include "AABB.h"
+#include "Triangle.h"
+#include "BVHBuildMetrics.h"
 #include "BuildState.h"
 
 namespace NXB

@@ -1,8 +1,8 @@
 #pragma once
 
 #include <iostream>
-#include "NXB/AABB.h"
-#include "NXB/BVH.h"
+#include "AABB.h"
+#include "BVH.h"
 
 namespace NXB
 {

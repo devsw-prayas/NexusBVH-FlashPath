@@ -2,7 +2,7 @@
 
 #include <iostream>
 #include <cstdint>
-#include "Math/CudaMath.h"
+#include "CudaMath.h"
 #include "AABB.h"
 
 #define INVALID_IDX (uint32_t)(-1)

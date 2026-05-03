@@ -1,7 +1,7 @@
 #pragma once
 
 #include <cuda_runtime.h>
-#include "NXB/BVH.h"
+#include "BVH.h"
 
 namespace NXB
 {

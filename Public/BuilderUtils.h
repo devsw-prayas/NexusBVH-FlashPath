@@ -3,9 +3,9 @@
 #include <iostream>
 #include <cuda_runtime.h>
 #include <device_launch_parameters.h>
-#include "NXB/Math/CudaMath.h"
-#include "NXB/AABB.h"
-#include "NXB/Triangle.h"
+#include "CudaMath.h"
+#include "AABB.h"
+#include "Triangle.h"
 
 #define FULL_MASK 0xffffffff
 #define WARP_SIZE 32

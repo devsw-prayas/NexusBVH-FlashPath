@@ -1,23 +1,21 @@
-cmake_minimum_required(VERSION 3.24)
+# NexusBVH/CMakeLists.txt — what it should look like
+cmake_minimum_required(VERSION 3.20)
+project(NexusBVH LANGUAGES CXX CUDA)
 
-if (${CMAKE_SOURCE_DIR} STREQUAL ${CMAKE_BINARY_DIR})
-	message(FATAL_ERROR "In-source builds are not allowed. Please make a new build directory and run cmake from there. You may want to remove CMakeCache.txt")
-endif()
-
-project("NexusBVH")
-
-set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CUDA_ARCHITECTURES 86)
 
-set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
-set(CMAKE_LIBRARY_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/lib)
+file(GLOB_RECURSE NEXUS_HEADERS CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/Public/*.h")
+file(GLOB_RECURSE NEXUS_SRC     CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/Private/*.cpp"
+                                                   "${CMAKE_CURRENT_SOURCE_DIR}/Private/*.cu")
 
-set(BUILD_SHARED_LIBS ON CACHE BOOL "Build shared libraries")
+add_library(NexusBVH STATIC ${NEXUS_HEADERS} ${NEXUS_SRC})
 
-option(NEXUSBVH_BUILD_TESTS "Build the test project" ON)
+target_include_directories(NexusBVH PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/Public
+)
 
-add_subdirectory(NexusBVH)
-
-if (NEXUSBVH_BUILD_TESTS)
-	add_subdirectory(Test)
-endif()
+set_target_properties(NexusBVH PROPERTIES
+    CUDA_SEPARABLE_COMPILATION ON
+)

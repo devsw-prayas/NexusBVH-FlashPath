@@ -1,7 +1,7 @@
 #pragma once
 
 #include <float.h>
-#include "Math/CudaMath.h"
+#include "CudaMath.h"
 
 namespace NXB
 {

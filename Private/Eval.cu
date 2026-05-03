@@ -1,7 +1,7 @@
 #include "Eval.h"
 #include <device_launch_parameters.h>
 
-#include "NXB/BVH.h"
+#include "BVH.h"
 #include "BuilderUtils.h"
 
 #define C_I 2 // Cost of a ray-primitive intersection

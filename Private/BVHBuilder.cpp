@@ -1,11 +1,11 @@
-#include "NXB/BVHBuilder.h"
+#include "BVHBuilder.h"
 
-#include "Math/Math.h"
-#include "Cuda/CudaUtils.h"
-#include "Cuda/BinaryBuilder.h"
-#include "Cuda/WideConverter.h"
-#include "Cuda/Setup.h"
-#include "Cuda/Eval.h"
+#include "Math.h"
+#include "CudaUtils.h"
+#include "BinaryBuilder.h"
+#include "WideConverter.h"
+#include "Setup.h"
+#include "Eval.h"
 #include <chrono>
 
 namespace NXB

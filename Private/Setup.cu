@@ -1,5 +1,4 @@
 #include "Setup.h"
-
 #include <cub/device/device_radix_sort.cuh>
 #include <device_launch_parameters.h>
 

@@ -4,7 +4,7 @@
 #include <cuda_runtime.h>
 #include <device_launch_parameters.h>
 
-#include "NXB/AABB.h"
+#include "AABB.h"
 
 #define SEARCH_RADIUS 8
 #define MERGING_THRESHOLD 16

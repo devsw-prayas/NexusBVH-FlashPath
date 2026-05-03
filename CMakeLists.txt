@@ -1,4 +1,3 @@
-# NexusBVH/CMakeLists.txt — what it should look like
 cmake_minimum_required(VERSION 3.20)
 project(NexusBVH LANGUAGES CXX CUDA)
 
@@ -18,4 +17,10 @@ target_include_directories(NexusBVH PUBLIC
 
 set_target_properties(NexusBVH PROPERTIES
     CUDA_SEPARABLE_COMPILATION ON
+)
+
+target_compile_options(NexusBVH PRIVATE
+    $<$<COMPILE_LANGUAGE:CUDA>:
+        -Xcompiler "/Zc:preprocessor"
+    >
 )

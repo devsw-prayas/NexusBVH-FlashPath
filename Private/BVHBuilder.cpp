@@ -7,6 +7,7 @@
 #include "Setup.h"
 #include "Eval.h"
 #include <chrono>
+#include "MX8Math.h"
 
 namespace NXB
 {

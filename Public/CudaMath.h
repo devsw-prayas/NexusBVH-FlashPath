@@ -19,9 +19,7 @@
  *
  *    Thanks to Linh Hah for additions and fixes.
  */
-
-#ifndef HELPER_MATH_H
-#define HELPER_MATH_H
+#pragma once
 
 typedef unsigned int uint;
 typedef unsigned short ushort;
@@ -30,7 +28,11 @@ typedef unsigned short ushort;
 #include <vector_functions.h>
 
 #ifndef __CUDACC__
+#define _USE_MATH_DEFINES
 #include <math.h>
+#include <algorithm>
+using std::min;
+using std::max;
 
 ////////////////////////////////////////////////////////////////////////////////
 // host implementations of CUDA functions
@@ -44,16 +46,6 @@ inline float fminf(float a, float b)
 inline float fmaxf(float a, float b)
 {
     return a > b ? a : b;
-}
-
-inline int max(int a, int b)
-{
-    return a > b ? a : b;
-}
-
-inline int min(int a, int b)
-{
-    return a < b ? a : b;
 }
 
 inline float rsqrtf(float x)
@@ -1499,5 +1491,3 @@ inline __device__ __host__ float4 smoothstep(float4 a, float4 b, float4 x)
     float4 y = clamp((x - a) / (b - a), 0.0f, 1.0f);
     return (y*y*(make_float4(3.0f) - (make_float4(2.0f)*y)));
 }
-
-#endif
